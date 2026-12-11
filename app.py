@@ -324,11 +324,10 @@ with st.sidebar:
                   help="Free key from Google AI Studio. Or set the GEMINI_API_KEY environment variable.")
 
     st.subheader(f"Documents ({len(names)})")
-    st.caption(f"Folder: {os.path.abspath(DOCS_DIR)}")
     if st.button("🔄 Refresh list", use_container_width=True):
         st.rerun()
     if not names:
-        st.caption("No PDFs found. Copy DRHP / RHP PDFs into the folder above, then click Refresh.")
+        st.caption("No documents found.")
     if names:
         st.selectbox(
             "Select a document",
@@ -338,8 +337,6 @@ with st.sidebar:
             key="active_doc",
             format_func=lambda n: f"{'📄' if status.get(n, {}).get('doc_id') else '⏳'} {n}",
         )
-        st.caption("📄 ready · ⏳ will be indexed the first time you open it")
-    st.caption("To remove a document, delete the file from the folder.")
 
 active = st.session_state.get("active_doc")
 
