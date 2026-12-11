@@ -1,0 +1,11 @@
+# CPU-only PyTorch (much smaller and faster to install than the default GPU build)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.40
+pymupdf
+chromadb
+sentence-transformers
+torch
+google-genai
+rank_bm25
+pysqlite3-binary; sys_platform == "linux"

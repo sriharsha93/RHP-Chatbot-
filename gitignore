@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local data created by the app (rebuilt automatically)
+chroma_db/
+index_status.json
+library.json
+
+# Never commit secrets
+.env
+.streamlit/secrets.toml
